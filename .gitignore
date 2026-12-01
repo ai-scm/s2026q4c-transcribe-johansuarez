@@ -1,7 +1,31 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
 .venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Environment
 .env
+!.env.example
+
+# Media files
+media/*
+!media/.gitkeep
 *.mp3
 *.mp4
 *.sub
+*.wav
+
+# Models and cache
+models/
+.cache/
+
+# IDE
+.vscode/
+.idea/
