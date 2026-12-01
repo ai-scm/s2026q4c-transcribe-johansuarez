@@ -25,3 +25,19 @@ class WhisperConfig:
                 "WHISPER_LOCAL_FILES_ONLY", "true"
             ).lower() == "true",
         )
+
+@dataclass(frozen=True)
+class AudioConfig:
+    chunk_seconds: int = 60
+    overlap_seconds: int = 2
+
+    @classmethod
+    def from_env(cls) -> "AudioConfig":
+        return cls(
+            chunk_seconds=int(
+                os.getenv("AUDIO_CHUNK_SECONDS", "60")
+            ),
+            overlap_seconds=int(
+                os.getenv("AUDIO_OVERLAP_SECONDS", "2")
+            ),
+        )
