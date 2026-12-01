@@ -104,3 +104,34 @@ def write_subtitles(
     finally:
         if temp_path is not None:
             temp_path.unlink(missing_ok=True)
+
+def confirm_overwrite(
+    output_path: str | Path,
+    *,
+    force: bool = False,
+) -> bool:
+
+    output_path = Path(output_path)
+
+    if force:
+        return True
+
+    if not output_path.exists():
+        return False
+
+    print(f"El archivo ya existe: {output_path}")
+
+    try:
+        answer = input(
+            "¿Deseas sobrescribirlo? [s/N]: "
+        ).strip().lower()
+
+    except EOFError:
+        answer = ""
+
+    if answer in {"s", "si", "sí"}:
+        return True
+
+    raise FileExistsError(
+        "Operación cancelada. El archivo no se modificó."
+    )
