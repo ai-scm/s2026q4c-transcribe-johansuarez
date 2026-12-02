@@ -1,0 +1,28 @@
+services:
+  transcriber:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: local-transcriber:0.1.0
+    container_name: transcriber
+
+    env_file:
+      - .env
+
+    environment:
+      WHISPER_MODEL_DIR: /models
+      WHISPER_LOCAL_FILES_ONLY: "true"
+      HF_HUB_OFFLINE: "1"
+
+    volumes:
+      - ./media:/media
+      - whisper-models:/models:ro
+
+    network_mode: none
+    init: true
+
+volumes:
+  whisper-models:
+    external: true
+    name: whisper-models

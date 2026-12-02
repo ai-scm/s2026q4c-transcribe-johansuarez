@@ -1,0 +1,25 @@
+[project]
+name = "local-transcriber"
+version = "0.1.0"
+description = "Servicio local de transcripcion de audio y video con Whisper"
+requires-python = ">=3.11,<3.12"
+
+dependencies = [
+    "faster-whisper>=1.1,<2",
+    "numpy>=1.26,<3",
+]
+
+[project.scripts]
+transcribir = "transcriber.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<10",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
